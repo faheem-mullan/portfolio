@@ -1,7 +1,7 @@
 const rainLayerSettings = [
-  { divisor: 24, minimum: 24, maximum: 70, length: [4, 9], speed: [.4, .9], width: .55, color: "rgba(220, 227, 226, .035)" },
-  { divisor: 30, minimum: 22, maximum: 50, length: [8, 15], speed: [.8, 1.5], width: .85, color: "rgba(220, 227, 226, .1)", splash: true },
-  { divisor: 40, minimum: 13, maximum: 36, length: [13, 23], speed: [1.4, 2.6], width: 1.2, tapered: true, splash: true }
+  { divisor: 16, minimum: 36, maximum: 100, length: [6, 12], speed: [.6, 1.2], width: .55, color: "rgba(220, 227, 226, .025)" },
+  { divisor: 20, minimum: 32, maximum: 80, length: [11, 19], speed: [1.1, 2], width: .85, color: "rgba(220, 227, 226, .075)", splash: true },
+  { divisor: 25, minimum: 24, maximum: 60, length: [17, 29], speed: [1.9, 3.4], width: 1.2, tapered: true, splash: true }
 ];
 
 export function initHeroAmbient(hero, getLightProgress) {
@@ -157,8 +157,8 @@ export function initHeroAmbient(hero, getLightProgress) {
         if (layer.tapered) {
           const streak = rainContext.createLinearGradient(drop.x, drop.y, endX, endY);
           streak.addColorStop(0, "rgba(220, 227, 226, 0)");
-          streak.addColorStop(.72, "rgba(220, 227, 226, .08)");
-          streak.addColorStop(1, "rgba(220, 227, 226, .2)");
+          streak.addColorStop(.72, "rgba(220, 227, 226, .06)");
+          streak.addColorStop(1, "rgba(220, 227, 226, .16)");
           rainContext.strokeStyle = streak;
           rainContext.beginPath();
           rainContext.moveTo(drop.x, drop.y);
