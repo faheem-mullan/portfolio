@@ -186,7 +186,7 @@ export function initHeroAmbient(hero, getLightProgress) {
       rainContext.strokeStyle = "#dce3e2";
       rainContext.lineWidth = .6;
       rainContext.beginPath();
-      rainContext.ellipse(ripple.x, ripple.y, ripple.radius * 1.5, Math.max(.25, ripple.radius * .32), 0, 0, Math.PI * 2);
+      rainContext.ellipse(ripple.x, ripple.y, Math.max(.2, ripple.radius * 1.5), Math.max(.25, ripple.radius * .32), 0, 0, Math.PI * 2);
       rainContext.stroke();
     }
 
