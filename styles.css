@@ -1,13 +1,3 @@
-/* TODO: Add Intro Script font files at assets/fonts/intro-script.woff2 or assets/fonts/intro-script.ttf. */
-@font-face {
-  font-family: "Intro Script";
-  src: url("assets/fonts/intro-script.woff2") format("woff2"),
-       url("assets/fonts/intro-script.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   --page-bg: 30 38 39;
@@ -17,7 +7,7 @@
   --accent: #9e4731;
   --hero-accent: #d99b52;
   --display: "Instrument Serif", Georgia, serif;
-  --hero-name: "Intro Script", "Brush Script MT", cursive;
+  --hero-name: "Nexa Round", "Nexa Pro", sans-serif;
   --hero-greeting: "Space Grotesk", "IBM Plex Sans", sans-serif;
   --sans: "IBM Plex Sans", Arial, sans-serif;
   --mono: "DM Mono", Consolas, monospace;
@@ -148,16 +138,17 @@ button { font: inherit; }
 .name-sheen {
   display: block;
   font-family: var(--hero-name);
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 400;
-  letter-spacing: normal;
-  line-height: 1;
-  
+  font-size: clamp(42px, 10.5vw, 144px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: .88;
+  text-transform: uppercase;
   padding: 0 .025em .08em 0;
-  color: #eae5dc;
+  color: #e4eae8;
   text-shadow: none;
   transition: text-shadow .35s ease;
 }
+
 .name-sheen:hover { text-shadow: 0 0 18px rgb(220 227 226 / .3); }
 .hero-intro { margin: 27px 0 0 6px; color: rgb(var(--page-muted)); font-size: 15px; line-height: 1.65; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 24px 0 0 6px; }
