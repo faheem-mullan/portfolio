@@ -7,7 +7,7 @@
   --accent: #9e4731;
   --hero-accent: #d99b52;
   --display: "Instrument Serif", Georgia, serif;
-  --hero-name: "Nexa Round", "Nexa Pro", sans-serif;
+  --hero-name: "Intro Script", "Pacifico", cursive;
   --hero-greeting: "Space Grotesk", "IBM Plex Sans", sans-serif;
   --sans: "IBM Plex Sans", Arial, sans-serif;
   --mono: "DM Mono", Consolas, monospace;
@@ -138,18 +138,16 @@ button { font: inherit; }
 .name-sheen {
   display: block;
   font-family: var(--hero-name);
-  font-size: clamp(42px, 10.5vw, 144px);
-  font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: .88;
-  text-transform: uppercase;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.1;
   padding: 0 .025em .08em 0;
-  color: #e4eae8;
+  color: #eae6df;
   text-shadow: none;
-  transition: text-shadow .35s ease;
 }
 
-.name-sheen:hover { text-shadow: 0 0 18px rgb(220 227 226 / .3); }
+.name-sheen:hover { text-shadow: none; }
 .hero-intro { margin: 27px 0 0 6px; color: rgb(var(--page-muted)); font-size: 15px; line-height: 1.65; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 24px 0 0 6px; }
 .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin: 0; }
