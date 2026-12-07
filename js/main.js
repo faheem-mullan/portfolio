@@ -74,9 +74,56 @@ if (hero && canvas && context) {
   }
 }
 
+// Keep each heading's accessible name intact while giving its letters a playful baseline.
+const wobbleHeadings = document.querySelectorAll('#about-title, #projects-title');
+for (const heading of wobbleHeadings) {
+  const originalNodes = Array.from(heading.childNodes);
+  const label = originalNodes.map((node) => node.nodeName === 'BR' ? ' ' : node.textContent).join('').replace(/\s+/g, ' ').trim();
+  const fragment = document.createDocumentFragment();
+  let letterIndex = 0;
+  for (const node of originalNodes) {
+    if (node.nodeName === 'BR') {
+      const lineBreak = document.createElement('br');
+      lineBreak.setAttribute('aria-hidden', 'true');
+      fragment.append(lineBreak);
+      continue;
+    }
+    if (node.nodeType !== Node.TEXT_NODE) continue;
+    for (const part of node.textContent.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) { fragment.append(document.createTextNode(part)); continue; }
+      const word = document.createElement('span');
+      word.className = 'wobble-word';
+      word.setAttribute('aria-hidden', 'true');
+      for (const character of part) {
+        const letter = document.createElement('span');
+        letter.className = 'wobble-letter';
+        letter.textContent = character;
+        letter.style.setProperty('--letter-index', String(letterIndex));
+        letter.style.setProperty('--lift', `${[-2, 2, -1, 3, -3, 1][letterIndex % 6]}px`);
+        letter.style.setProperty('--tilt', `${[-3, 2, 1, -2, 3, -1][letterIndex % 6]}deg`);
+        word.append(letter);
+        letterIndex += 1;
+      }
+      fragment.append(word);
+    }
+  }
+  heading.setAttribute('aria-label', label);
+  heading.classList.add('wobble-heading');
+  heading.replaceChildren(fragment);
+}
+
 // Motion is an enhancement: all content remains readable without JavaScript.
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const targets = document.querySelectorAll('.about h2, .about-text p, .projects-heading, .project-card, .footer-top, .footer-links');
+  const headingObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!reducedMotion.matches) entry.target.classList.add('is-bouncing', 'has-entered');
+      headingObserver.unobserve(entry.target);
+    }
+  }, { threshold: .2 });
+  wobbleHeadings.forEach((heading) => headingObserver.observe(heading));
+  const targets = document.querySelectorAll('.about-text p, .projects-heading p, .project-card, .footer-top, .footer-links');
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -95,6 +142,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 const heroContent = document.querySelector('.hero-content');
+const heroGrass = document.querySelector('.hero-grass');
 let scrollFrame = 0;
 function updateScrollMotion() {
   scrollFrame = 0;
@@ -102,11 +150,13 @@ function updateScrollMotion() {
   if (reducedMotion.matches) {
     heroContent.style.transform = '';
     heroContent.style.opacity = '';
+    heroGrass?.style.removeProperty('--grass-bend');
     return;
   }
   const progress = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
   heroContent.style.transform = `translate3d(0, ${progress * -90}px, 0)`;
   heroContent.style.opacity = String(1 - progress * .65);
+  heroGrass?.style.setProperty('--grass-bend', `${Math.min(22, progress * 35)}deg`);
 }
 function queueScrollMotion() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
