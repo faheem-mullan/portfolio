@@ -153,7 +153,7 @@ function updateScrollMotion() {
     heroContent.style.opacity = '';
     heroGrass?.style.removeProperty('--grass-bend');
     aboutSection?.style.removeProperty('--branch-progress');
-    aboutSection?.style.removeProperty('--bloom-progress');
+    aboutSection?.style.removeProperty('--twig-progress');
     return;
   }
   const progress = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
@@ -163,9 +163,9 @@ function updateScrollMotion() {
   if (aboutSection) {
     const distance = window.innerHeight * .5;
     const growth = Math.min(1, Math.max(0, (window.innerHeight * .95 - aboutSection.getBoundingClientRect().top) / distance));
-    const bloom = Math.min(1, Math.max(0, (growth - .48) / .4));
+    const twigs = Math.min(1, Math.max(0, (growth - .38) / .55));
     aboutSection.style.setProperty('--branch-progress', String(growth));
-    aboutSection.style.setProperty('--bloom-progress', String(bloom));
+    aboutSection.style.setProperty('--twig-progress', String(twigs));
   }
 }
 function queueScrollMotion() {

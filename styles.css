@@ -46,14 +46,10 @@ a { color: inherit; }
 .about { position: relative; display: flex; width: 100%; min-height: 75svh; align-items: center; padding: clamp(6rem, 12vw, 11rem) 6%; background: var(--mist); color: var(--storm); }
 .about::before, .projects::before { content: ""; position: absolute; inset: 0 0 auto; height: 4rem; pointer-events: none; }
 .about::before { background: linear-gradient(to bottom, var(--storm), transparent); opacity: .18; }
-.branch-garden { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: clamp(100px, 13vw, 185px); overflow: hidden; pointer-events: none; }
-.branch-lines path { stroke: #657e7c; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--branch-progress, 1)); }
-.branch-main { stroke-width: 3; }
-.branch-fine { stroke-width: 1.7; }
-.branch-leaves { fill: #8fa9a3; opacity: var(--bloom-progress, 1); }
-.blossoms { fill: #e5aea9; opacity: var(--bloom-progress, 1); }
-.blossom circle { transform-box: fill-box; transform-origin: center; transform: scale(var(--bloom-progress, 1)); }
-.blossom .blossom-center { fill: #a66959; }
+.grass-branches { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: clamp(72px, 7vw, 105px); overflow: hidden; pointer-events: none; }
+.grass-branches path { stroke: #708b89; stroke-width: 1.15; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
+.grass-stems path { stroke-dashoffset: calc(1 - var(--branch-progress, 1)); }
+.grass-twigs path { stroke-width: .9; stroke-dashoffset: calc(1 - var(--twig-progress, 1)); }
 .about-copy { position: relative; z-index: 1; display: grid; width: min(1180px, 100%); grid-template-columns: 1fr 1.15fr; gap: clamp(3rem, 8vw, 8rem); align-items: start; margin: auto; }
 .about h2, .projects-heading h2, .footer-top h2 { margin: 0; font: 600 clamp(3rem, 5.4vw, 5.4rem)/1.08 var(--display-font); letter-spacing: -.035em; }
 .wobble-word { display: inline-block; white-space: nowrap; }
