@@ -143,7 +143,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 
 const heroContent = document.querySelector('.hero-content');
 const heroGrass = document.querySelector('.hero-grass');
-const aboutSection = document.querySelector('#about');
 let scrollFrame = 0;
 function updateScrollMotion() {
   scrollFrame = 0;
@@ -152,21 +151,12 @@ function updateScrollMotion() {
     heroContent.style.transform = '';
     heroContent.style.opacity = '';
     heroGrass?.style.removeProperty('--grass-bend');
-    aboutSection?.style.removeProperty('--branch-progress');
-    aboutSection?.style.removeProperty('--twig-progress');
     return;
   }
   const progress = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
   heroContent.style.transform = `translate3d(0, ${progress * -90}px, 0)`;
   heroContent.style.opacity = String(1 - progress * .65);
   heroGrass?.style.setProperty('--grass-bend', `${Math.min(22, progress * 35)}deg`);
-  if (aboutSection) {
-    const distance = window.innerHeight * .5;
-    const growth = Math.min(1, Math.max(0, (window.innerHeight * .95 - aboutSection.getBoundingClientRect().top) / distance));
-    const twigs = Math.min(1, Math.max(0, (growth - .38) / .55));
-    aboutSection.style.setProperty('--branch-progress', String(growth));
-    aboutSection.style.setProperty('--twig-progress', String(twigs));
-  }
 }
 function queueScrollMotion() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
