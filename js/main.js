@@ -123,35 +123,14 @@ for (const heading of wobbleHeadings) {
   heading.replaceChildren(fragment);
 }
 
-// Motion is an enhancement: all content remains readable without JavaScript.
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const headingObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!reducedMotion.matches) entry.target.classList.add('is-bouncing', 'has-entered');
-      headingObserver.unobserve(entry.target);
-    }
-  }, { threshold: .2 });
-  wobbleHeadings.forEach((heading) => headingObserver.observe(heading));
-  const targets = document.querySelectorAll('.about-text p, .projects-heading p, .project-card, .footer-top, .footer-links');
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!reducedMotion.matches) {
-        entry.target.classList.add('has-entered');
-        entry.target.animate([
-          { opacity: .35, transform: 'translate3d(0, 28px, 0)' },
-          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-        ], { duration: 650, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-      }
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: .05 });
-  targets.forEach((target) => observer.observe(target));
-}
-
 const heroContent = document.querySelector('.hero-content');
 const heroGrass = document.querySelector('.hero-grass');
+// Read positions first, then write styles once per frame. The reveal is a
+// direct function of scroll position, so it also reverses when scrolling up.
+const scrollTargets = Array.from(document.querySelectorAll(
+  '#about-title, .about-text p, #projects-title, .projects-heading p, .project-card, .footer-top, .footer-links'
+), (element) => ({ element, offset: 0, progress: -1, letters: Array.from(element.querySelectorAll('.wobble-letter')) }));
+const clamp01 = (value) => Math.min(1, Math.max(0, value));
 let heroHeight = hero?.offsetHeight || 1;
 let scrollFrame = 0;
 let lastScrollProgress = -1;
@@ -163,14 +142,48 @@ function updateScrollMotion() {
     heroContent.style.transform = '';
     heroContent.style.opacity = '';
     heroGrass?.style.removeProperty('--grass-bend');
+    for (const item of scrollTargets) {
+      item.element.style.removeProperty('translate');
+      item.element.style.removeProperty('opacity');
+      item.element.style.removeProperty('--rule-progress');
+      item.offset = 0;
+      item.progress = -1;
+      for (const letter of item.letters) {
+        letter.style.removeProperty('--scroll-rise');
+        letter.style.removeProperty('--scroll-alpha');
+      }
+    }
     return;
   }
   const progress = Math.min(1, Math.max(0, window.scrollY / heroHeight));
-  if (progress === lastScrollProgress) return;
-  lastScrollProgress = progress;
-  heroContent.style.transform = `translate3d(0, ${progress * -90}px, 0)`;
-  heroContent.style.opacity = String(1 - progress * .65);
-  heroGrass?.style.setProperty('--grass-bend', `${Math.min(22, progress * 35)}deg`);
+  const viewport = window.innerHeight;
+  const measurements = scrollTargets.map((item) => ({
+    item,
+    top: item.element.getBoundingClientRect().top - item.offset
+  }));
+  if (progress !== lastScrollProgress) {
+    lastScrollProgress = progress;
+    heroContent.style.transform = `translate3d(0, ${progress * -90}px, 0)`;
+    heroContent.style.opacity = String(1 - progress * .65);
+    heroGrass?.style.setProperty('--grass-bend', `${Math.min(22, progress * 35)}deg`);
+  }
+  for (const { item, top } of measurements) {
+    const reveal = clamp01((viewport * .98 - top) / (viewport * .42));
+    if (reveal === item.progress) continue;
+    item.progress = reveal;
+    item.offset = (1 - reveal) * 20;
+    item.element.style.translate = `0 ${item.offset}px`;
+    item.element.style.opacity = item.letters.length ? '1' : String(.72 + reveal * .28);
+    if (item.letters.length) {
+      item.element.style.setProperty('--rule-progress', String(reveal));
+      const last = Math.max(1, item.letters.length - 1);
+      item.letters.forEach((letter, index) => {
+        const letterProgress = clamp01((reveal - (index / last) * .2) / .8);
+        letter.style.setProperty('--scroll-rise', `${(1 - letterProgress) * -18}px`);
+        letter.style.setProperty('--scroll-alpha', String(.72 + letterProgress * .28));
+      });
+    }
+  }
 }
 function queueScrollMotion() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
